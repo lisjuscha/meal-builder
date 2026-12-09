@@ -1,94 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- Background radial gradient: warm orange center → deep red-orange edge -->
-    <radialGradient id="bg" cx="36%" cy="28%" r="80%">
-      <stop offset="0%"   stop-color="#FF8020"/>
-      <stop offset="100%" stop-color="#A81500"/>
+    <!-- Deep amber background -->
+    <radialGradient id="bg" cx="38%" cy="30%" r="80%">
+      <stop offset="0%"   stop-color="#ff9f0a"/>
+      <stop offset="45%"  stop-color="#c45000"/>
+      <stop offset="100%" stop-color="#200a00"/>
     </radialGradient>
 
-    <!-- Flame gradients: outer → inner → core -->
-    <linearGradient id="g-outer" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%"   stop-color="#FF9B18" stop-opacity="0.97"/>
-      <stop offset="100%" stop-color="#FF8012" stop-opacity="0.97"/>
-    </linearGradient>
-    <linearGradient id="g-inner" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%"   stop-color="#FFE869" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#FFD840" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="g-core" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%"   stop-color="#FFFDE0"/>
-      <stop offset="100%" stop-color="#FFFAE0" stop-opacity="0.87"/>
+    <!-- Glass body overlay -->
+    <linearGradient id="glass" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="45%"  stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
     </linearGradient>
 
-    <!-- Blur filters for liquid glass highlights -->
-    <filter id="f-xl" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="130"/>
-    </filter>
-    <filter id="f-lg" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="85"/>
-    </filter>
-    <filter id="f-md" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="60"/>
-    </filter>
-    <filter id="f-sm" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="30"/>
-    </filter>
+    <!-- Golden bloom bottom-right -->
+    <radialGradient id="bloom" cx="72%" cy="88%" r="55%">
+      <stop offset="0%"   stop-color="#ffd60a" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ffd60a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Specular top-left highlight -->
+    <radialGradient id="spec" cx="22%" cy="16%" r="48%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="60%"  stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top-edge glow band -->
+    <linearGradient id="topglow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="12%"  stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="clip">
+      <rect width="512" height="512" rx="116"/>
+    </clipPath>
   </defs>
 
-  <!-- Background -->
-  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
 
-  <!-- Glass highlights — behind flame -->
-  <!-- Top-left specular (main liquid glass reflection) -->
-  <ellipse cx="180" cy="165" rx="440" ry="300" fill="rgba(255,255,255,0.30)" filter="url(#f-xl)"/>
-  <!-- Right side warm shimmer -->
-  <ellipse cx="870" cy="360" rx="260" ry="310" fill="rgba(255,195,70,0.22)"  filter="url(#f-lg)"/>
-  <!-- Bottom dark vignette -->
-  <ellipse cx="512" cy="940" rx="520" ry="180" fill="rgba(90,8,0,0.55)"       filter="url(#f-lg)"/>
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#glass)"/>
+    <rect width="512" height="512" fill="url(#bloom)"/>
+    <rect width="512" height="512" fill="url(#spec)"/>
+    <rect width="512" height="512" fill="url(#topglow)"/>
 
-  <!-- Outer flame (amber) — smooth bezier outline
-       flame_polygon(cx=512, bottom_y=820, width=430, height=710) -->
-  <path fill="url(#g-outer)"
-        d="M 314,820
-           C 426,863 598,863 710,820
-           C 779,735 779,579 744,508
-           C 757,415 675,337 632,294
-           C 589,237 538,152 512,110
-           C 486,152 435,237 392,294
-           C 349,337 267,415 280,508
-           C 245,579 245,735 314,820 Z"/>
+    <!-- Fork: 2 outer tines curve in to meet center, center extends as handle -->
+    <path d="M 204 92 L 204 234 Q 204 268 256 268"
+      fill="none" stroke="white" stroke-width="30" stroke-opacity="0.92"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 308 92 L 308 234 Q 308 268 256 268"
+      fill="none" stroke="white" stroke-width="30" stroke-opacity="0.92"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="256" y1="92" x2="256" y2="420"
+      stroke="white" stroke-width="30" stroke-opacity="0.92"
+      stroke-linecap="round"/>
+  </g>
 
-  <!-- Soft inner glow blended inside flame -->
-  <ellipse cx="512" cy="540" rx="160" ry="300" fill="rgba(255,220,80,0.45)" filter="url(#f-md)"/>
-
-  <!-- Inner flame (pale gold)
-       flame_polygon(cx=512, bottom_y=790, width=240, height=570) -->
-  <path fill="url(#g-inner)"
-        d="M 401,790
-           C 464,824 560,824 623,790
-           C 661,722 661,596 642,540
-           C 649,465 603,402 579,368
-           C 555,322 526,254 512,220
-           C 498,254 469,322 445,368
-           C 421,402 375,465 382,540
-           C 363,596 363,722 401,790 Z"/>
-
-  <!-- Core flame (near-white)
-       flame_polygon(cx=512, bottom_y=750, width=130, height=400) -->
-  <path fill="url(#g-core)"
-        d="M 452,750
-           C 486,774 538,774 572,750
-           C 593,702 593,614 582,574
-           C 586,522 561,478 548,454
-           C 535,422 520,374 512,350
-           C 504,374 489,422 476,454
-           C 463,478 438,522 442,574
-           C 431,614 431,702 452,750 Z"/>
-
-  <!-- Hot spot at tip (bright point) -->
-  <ellipse cx="512" cy="180" rx="40" ry="70" fill="rgba(255,255,240,0.70)" filter="url(#f-sm)"/>
-
-  <!-- Glass highlights — over flame -->
-  <ellipse cx="155" cy="155" rx="290" ry="200" fill="rgba(255,255,255,0.24)" filter="url(#f-lg)"/>
-  <ellipse cx="800" cy="820" rx="160" ry="100" fill="rgba(255,140,20,0.35)"  filter="url(#f-md)"/>
+  <!-- Outer rim highlight -->
+  <rect x="1.5" y="1.5" width="509" height="509" rx="115"
+    fill="none" stroke="white" stroke-width="2.5" stroke-opacity="0.20"/>
 </svg>
