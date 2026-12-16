@@ -1,4 +1,4 @@
-const CACHE = 'meal-builder-v35'
+const CACHE = 'meal-builder-v36'
 
 self.addEventListener('install', () => {
   self.skipWaiting()

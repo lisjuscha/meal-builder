@@ -5,26 +5,29 @@
   --safe-top: env(safe-area-inset-top);
   --safe-bottom: max(env(safe-area-inset-bottom), 8px);
 
-  /* Light theme (warm sunset) */
-  --bg: #F3EDE4;
+  /* Neutrals = Apple light mode */
+  --bg: #F2F2F7;
   --surface: #FFFFFF;
-  --surface2: #EFE6DA;
-  --fill: rgba(39, 34, 51, 0.05);
-  --text: #272233;
-  --muted: #8A7D73;
-  --border: #E5DACE;
+  --surface2: #E5E5EA;
+  --fill: rgba(118, 118, 128, 0.12);
+  --text: #1C1C1E;
+  --muted: #8E8E93;
+  --border: #D1D1D6;
+  /* Accent (special sunset palette) */
   --accent-text: #C25531;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #272233;
-    --surface: #3D2228;
-    --surface2: #4A2F36;
-    --fill: rgba(255, 255, 255, 0.08);
-    --text: #EFE2D6;
-    --muted: #A8968A;
-    --border: #4A2F36;
+    /* Neutrals = Apple dark mode */
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --surface2: #2C2C2E;
+    --fill: rgba(118, 118, 128, 0.24);
+    --text: #FFFFFF;
+    --muted: #8E8E93;
+    --border: #38383A;
+    /* Accent (special sunset palette) */
     --accent-text: #F4A971;
   }
 }
