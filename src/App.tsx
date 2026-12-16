@@ -205,7 +205,7 @@ export default function App() {
         </div>
       )}
 
-      <main className="flex-1 overflow-y-auto min-h-0 overscroll-contain" style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom, 0px))' }}>
+      <main key={tab} className="flex-1 overflow-y-auto min-h-0 overscroll-contain" style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom, 0px))' }}>
         {tab === 'home' && (
           <HomePage
             meals={data.meals}
