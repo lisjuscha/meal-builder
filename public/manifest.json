@@ -5,8 +5,8 @@
   "start_url": "/meal-builder/",
   "scope": "/meal-builder/",
   "display": "standalone",
-  "background_color": "#f2f2f7",
-  "theme_color": "#22c55e",
+  "background_color": "#272233",
+  "theme_color": "#DD7057",
   "orientation": "portrait",
   "icons": [
     { "src": "/meal-builder/icon-192.png", "sizes": "192x192", "type": "image/png" },

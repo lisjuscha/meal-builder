@@ -143,7 +143,7 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
   return (
     <div>
       <div
-        className="sticky top-0 z-10 bg-[#f2f2f7] dark:bg-black px-4 pb-3"
+        className="sticky top-0 z-10 bg-[#272233] dark:bg-[#272233] px-4 pb-3"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="pt-2">
@@ -153,52 +153,52 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       <div className="px-4 pb-6 space-y-4">
 
       {/* Kcal goal */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <h2 className="font-semibold mb-3">Tägliches Kalorienziel</h2>
         <div className="flex gap-2">
           <input
             type="number"
             value={goal}
             onChange={e => setGoal(e.target.value)}
-            className="flex-1 border border-gray-200 dark:border-[#48484a] rounded-xl px-4 py-2.5 bg-transparent"
+            className="flex-1 border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-2.5 bg-transparent"
             placeholder="2000"
           />
-          <button onClick={saveGoal} className="bg-orange-500 text-white rounded-xl px-4 py-2.5 text-sm font-medium">
+          <button onClick={saveGoal} className="bg-[#DD7057] text-[#272233] rounded-xl px-4 py-2.5 text-sm font-medium">
             Speichern
           </button>
         </div>
       </div>
 
       {/* Makro- & Wasserziele */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <h2 className="font-semibold mb-3">Makro- & Wasserziele</h2>
         <div className="grid grid-cols-2 gap-2 mb-3">
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Protein (g)</label>
-            <input type="number" value={protein} onChange={e => setProtein(e.target.value)} className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="150" />
+            <label className="text-xs text-[#A8968A] mb-1 block">Protein (g)</label>
+            <input type="number" value={protein} onChange={e => setProtein(e.target.value)} className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="150" />
           </div>
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Kohlenhydrate (g)</label>
-            <input type="number" value={carbs} onChange={e => setCarbs(e.target.value)} className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="250" />
+            <label className="text-xs text-[#A8968A] mb-1 block">Kohlenhydrate (g)</label>
+            <input type="number" value={carbs} onChange={e => setCarbs(e.target.value)} className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="250" />
           </div>
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Fett (g)</label>
-            <input type="number" value={fat} onChange={e => setFat(e.target.value)} className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="70" />
+            <label className="text-xs text-[#A8968A] mb-1 block">Fett (g)</label>
+            <input type="number" value={fat} onChange={e => setFat(e.target.value)} className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="70" />
           </div>
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Wasser (ml)</label>
-            <input type="number" value={water} onChange={e => setWater(e.target.value)} className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="2000" />
+            <label className="text-xs text-[#A8968A] mb-1 block">Wasser (ml)</label>
+            <input type="number" value={water} onChange={e => setWater(e.target.value)} className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="2000" />
           </div>
         </div>
-        <button onClick={saveMacroGoals} className="w-full bg-orange-500 text-white rounded-xl py-2.5 text-sm font-medium">
+        <button onClick={saveMacroGoals} className="w-full bg-[#DD7057] text-[#272233] rounded-xl py-2.5 text-sm font-medium">
           Ziele speichern
         </button>
       </div>
 
       {/* Dietary restrictions */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <h2 className="font-semibold mb-1">Unverträglichkeiten & Allergien</h2>
-        <p className="text-xs text-gray-400 mb-3">Markierte Zutaten erhalten eine Warnung im Meal Builder und Kühlschrank.</p>
+        <p className="text-xs text-[#A8968A] mb-3">Markierte Zutaten erhalten eine Warnung im Meal Builder und Kühlschrank.</p>
         <div className="flex flex-wrap gap-2">
           {(['Gluten', 'Laktose', 'Fruktose', 'Nüsse', 'Soja', 'Ei'] as const).map(r => {
             const active = dietaryRestrictions.includes(r)
@@ -213,8 +213,8 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
                 }}
                 className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
                   active
-                    ? 'bg-red-500 border-red-500 text-white'
-                    : 'bg-gray-100 dark:bg-[#2c2c2e] border-gray-200 dark:border-[#48484a] text-gray-600 dark:text-[#c7c7cc]'
+                    ? 'bg-[#CB5A47] border-[#CB5A47] text-[#272233]'
+                    : 'bg-[#4A2F36] dark:bg-[#4A2F36] border-[#4A2F36] dark:border-[#4A2F36] text-[#A8968A] dark:text-[#EFE2D6]'
                 }`}
               >
                 {active ? '✓ ' : ''}{r}frei
@@ -225,23 +225,23 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       </div>
 
       {/* Cycle */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold">Zyklusbasierte Empfehlungen</h2>
           <button
             onClick={() => onCycleToggle(!cycleEnabled)}
-            className={`w-12 h-6 rounded-full transition-colors ${cycleEnabled ? 'bg-orange-500' : 'bg-gray-200 dark:bg-[#3a3a3c]'}`}
+            className={`w-12 h-6 rounded-full transition-colors ${cycleEnabled ? 'bg-[#DD7057]' : 'bg-[#4A2F36] dark:bg-[#4A2F36]'}`}
           >
-            <div className={`w-5 h-5 bg-white rounded-full shadow transition-transform mx-0.5 ${cycleEnabled ? 'translate-x-6' : ''}`} />
+            <div className={`w-5 h-5 bg-[#3D2228] rounded-full shadow transition-transform mx-0.5 ${cycleEnabled ? 'translate-x-6' : ''}`} />
           </button>
         </div>
         {cycleEnabled && (
           <div>
-            <p className="text-xs text-gray-400 mb-3">Keine medizinische Beratung. Nur zur Orientierung.</p>
+            <p className="text-xs text-[#A8968A] mb-3">Keine medizinische Beratung. Nur zur Orientierung.</p>
             <div className="flex gap-2 flex-wrap">
               {PHASES.map(p => (
                 <button key={p} onClick={() => onCyclePhaseChange(p)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium ${cyclePhase === p ? 'bg-orange-500 text-white' : 'bg-gray-100 dark:bg-[#2c2c2e] text-gray-500'}`}>
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium ${cyclePhase === p ? 'bg-[#DD7057] text-[#272233]' : 'bg-[#4A2F36] dark:bg-[#4A2F36] text-[#A8968A]'}`}>
                   {p}
                 </button>
               ))}
@@ -251,30 +251,30 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       </div>
 
       {/* Week start day + plan duration */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <h2 className="font-semibold mb-3">Planungszeitraum</h2>
-        <p className="text-xs text-gray-400 mb-2">Startag</p>
+        <p className="text-xs text-[#A8968A] mb-2">Startag</p>
         <div className="flex gap-1.5 mb-4">
           {['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'].map((label, i) => (
             <button
               key={i}
               onClick={() => onWeekStartChange(i)}
               className={`flex-1 py-2 rounded-xl text-xs font-medium transition-colors ${
-                weekStartsOn === i ? 'bg-orange-500 text-white' : 'bg-gray-100 dark:bg-[#2c2c2e] text-gray-600 dark:text-[#c7c7cc]'
+                weekStartsOn === i ? 'bg-[#DD7057] text-[#272233]' : 'bg-[#4A2F36] dark:bg-[#4A2F36] text-[#A8968A] dark:text-[#EFE2D6]'
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <p className="text-xs text-gray-400 mb-2">Tage anzeigen</p>
+        <p className="text-xs text-[#A8968A] mb-2">Tage anzeigen</p>
         <div className="flex gap-2">
           {[3, 5, 7, 10, 14].map(n => (
             <button
               key={n}
               onClick={() => onPlanDaysChange(n)}
               className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${
-                planDays === n ? 'bg-orange-500 text-white' : 'bg-gray-100 dark:bg-[#2c2c2e] text-gray-600 dark:text-[#c7c7cc]'
+                planDays === n ? 'bg-[#DD7057] text-[#272233]' : 'bg-[#4A2F36] dark:bg-[#4A2F36] text-[#A8968A] dark:text-[#EFE2D6]'
               }`}
             >
               {n}
@@ -284,27 +284,27 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       </div>
 
       {/* Ingredient management */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold">Zutaten ({ingredients.length})</h2>
-          <button onClick={() => setShowAddIngredient(!showAddIngredient)} className="text-orange-500 text-sm font-medium">
+          <button onClick={() => setShowAddIngredient(!showAddIngredient)} className="text-[#F4A971] text-sm font-medium">
             + Hinzufügen
           </button>
         </div>
 
         {showAddIngredient && (
-          <div className="space-y-2 mb-4 p-3 bg-gray-50 dark:bg-[#2c2c2e] rounded-xl">
-            <input className="w-full border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" placeholder="Name" value={newIng.name} onChange={e => setNewIng(p => ({ ...p, name: e.target.value }))} />
-            <select className="w-full border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" value={newIng.category} onChange={e => setNewIng(p => ({ ...p, category: e.target.value as IngredientCategory }))}>
+          <div className="space-y-2 mb-4 p-3 bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl">
+            <input className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" placeholder="Name" value={newIng.name} onChange={e => setNewIng(p => ({ ...p, name: e.target.value }))} />
+            <select className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" value={newIng.category} onChange={e => setNewIng(p => ({ ...p, category: e.target.value as IngredientCategory }))}>
               {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <div className="grid grid-cols-2 gap-2">
-              <input className="border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" placeholder="kcal/100g" type="number" value={newIng.caloriesPer100g} onChange={e => setNewIng(p => ({ ...p, caloriesPer100g: e.target.value }))} />
-              <input className="border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" placeholder="Protein/100g" type="number" value={newIng.proteinPer100g} onChange={e => setNewIng(p => ({ ...p, proteinPer100g: e.target.value }))} />
-              <input className="border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" placeholder="Fett/100g" type="number" value={newIng.fatPer100g} onChange={e => setNewIng(p => ({ ...p, fatPer100g: e.target.value }))} />
-              <input className="border border-gray-200 dark:border-[#48484a] rounded-lg px-3 py-2 bg-white dark:bg-[#1c1c1e]" placeholder="KH/100g" type="number" value={newIng.carbsPer100g} onChange={e => setNewIng(p => ({ ...p, carbsPer100g: e.target.value }))} />
+              <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" placeholder="kcal/100g" type="number" value={newIng.caloriesPer100g} onChange={e => setNewIng(p => ({ ...p, caloriesPer100g: e.target.value }))} />
+              <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" placeholder="Protein/100g" type="number" value={newIng.proteinPer100g} onChange={e => setNewIng(p => ({ ...p, proteinPer100g: e.target.value }))} />
+              <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" placeholder="Fett/100g" type="number" value={newIng.fatPer100g} onChange={e => setNewIng(p => ({ ...p, fatPer100g: e.target.value }))} />
+              <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-lg px-3 py-2 bg-[#3D2228] dark:bg-[#3D2228]" placeholder="KH/100g" type="number" value={newIng.carbsPer100g} onChange={e => setNewIng(p => ({ ...p, carbsPer100g: e.target.value }))} />
             </div>
-            <button onClick={addIngredient} className="w-full bg-orange-500 text-white rounded-lg py-2 text-sm font-medium">Zutat speichern</button>
+            <button onClick={addIngredient} className="w-full bg-[#DD7057] text-[#272233] rounded-lg py-2 text-sm font-medium">Zutat speichern</button>
           </div>
         )}
 
@@ -313,17 +313,17 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
             <div key={ing.id} className="flex items-center justify-between py-1.5 text-sm">
               <span className="flex-1 min-w-0 truncate">{ing.name}</span>
               <div className="flex items-center gap-2 ml-2 shrink-0">
-                <span className="text-xs text-gray-400 hidden sm:inline">{ing.category}</span>
+                <span className="text-xs text-[#A8968A] hidden sm:inline">{ing.category}</span>
                 <button
                   onClick={() => startEdit(ing)}
-                  className="text-gray-400 dark:text-[#636366] text-xs px-1"
+                  className="text-[#A8968A] dark:text-[#A8968A] text-xs px-1"
                   title="Bearbeiten"
                 >✎</button>
                 <button
                   onClick={() => onSaveIngredient({ ...ing, isFavorite: !ing.isFavorite })}
-                  className={ing.isFavorite ? 'text-yellow-400' : 'text-gray-300 dark:text-[#636366]'}
+                  className={ing.isFavorite ? 'text-[#F4A971]' : 'text-[#A8968A] dark:text-[#A8968A]'}
                 >★</button>
-                <button onClick={() => onRemoveIngredient(ing.id)} className="text-gray-300 dark:text-[#636366] text-xs">✕</button>
+                <button onClick={() => onRemoveIngredient(ing.id)} className="text-[#A8968A] dark:text-[#A8968A] text-xs">✕</button>
               </div>
             </div>
           ))}
@@ -331,29 +331,29 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       </div>
 
       {/* Backup */}
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl overflow-hidden">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl overflow-hidden">
         <button
           onClick={onOpenImport}
           className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
         >
-          <FileText size={18} className="text-orange-500 shrink-0" />
+          <FileText size={18} className="text-[#F4A971] shrink-0" />
           <span className="text-sm font-medium">Rezept importieren</span>
         </button>
       </div>
 
-      <div className="bg-white dark:bg-[#1c1c1e] rounded-xl p-4">
+      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
         <h2 className="font-semibold mb-1">Datensicherung</h2>
-        <p className="text-xs text-gray-400 mb-3">Alle Meals, Vorlagen und Einstellungen als JSON-Datei sichern. So gehen keine Daten verloren, wenn der Browser-Cache geleert wird.</p>
+        <p className="text-xs text-[#A8968A] mb-3">Alle Meals, Vorlagen und Einstellungen als JSON-Datei sichern. So gehen keine Daten verloren, wenn der Browser-Cache geleert wird.</p>
         <div className="flex gap-2">
           <button
             onClick={handleExport}
-            className="flex-1 bg-orange-500 text-white rounded-xl py-2.5 text-sm font-medium"
+            className="flex-1 bg-[#DD7057] text-[#272233] rounded-xl py-2.5 text-sm font-medium"
           >
             Exportieren
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex-1 bg-gray-100 dark:bg-[#2c2c2e] text-gray-700 dark:text-[#d1d1d6] rounded-xl py-2.5 text-sm font-medium"
+            className="flex-1 bg-[#4A2F36] dark:bg-[#4A2F36] text-[#EFE2D6] dark:text-[#EFE2D6] rounded-xl py-2.5 text-sm font-medium"
           >
             Importieren
           </button>
@@ -366,33 +366,33 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
           onChange={handleImport}
         />
         {backupStatus && (
-          <p className="text-xs text-center mt-2 text-orange-600 dark:text-orange-400">{backupStatus}</p>
+          <p className="text-xs text-center mt-2 text-[#DD7057] dark:text-[#F4A971]">{backupStatus}</p>
         )}
       </div>
 
       {/* Edit ingredient sheet */}
       {editingIng && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end" onClick={() => setEditingIng(null)}>
-          <div className="bg-white dark:bg-[#1c1c1e] w-full rounded-t-3xl p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-[#3D2228] dark:bg-[#3D2228] w-full rounded-t-3xl p-6" onClick={e => e.stopPropagation()}>
             <h3 className="font-bold text-lg mb-1">Zutat bearbeiten</h3>
-            <p className="text-xs text-gray-400 mb-4">{editingIng.category}</p>
+            <p className="text-xs text-[#A8968A] mb-4">{editingIng.category}</p>
             <div className="space-y-2 mb-4">
               <input
-                className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-4 py-2.5 bg-transparent"
+                className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-2.5 bg-transparent"
                 placeholder="Name"
                 value={editForm.name}
                 onChange={e => setEditForm(p => ({ ...p, name: e.target.value }))}
               />
               <div className="grid grid-cols-2 gap-2">
-                <input className="border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="kcal/100g" type="number" value={editForm.caloriesPer100g} onChange={e => setEditForm(p => ({ ...p, caloriesPer100g: e.target.value }))} />
-                <input className="border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="Protein/100g" type="number" value={editForm.proteinPer100g} onChange={e => setEditForm(p => ({ ...p, proteinPer100g: e.target.value }))} />
-                <input className="border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="Fett/100g" type="number" value={editForm.fatPer100g} onChange={e => setEditForm(p => ({ ...p, fatPer100g: e.target.value }))} />
-                <input className="border border-gray-200 dark:border-[#48484a] rounded-xl px-3 py-2 bg-transparent" placeholder="KH/100g" type="number" value={editForm.carbsPer100g} onChange={e => setEditForm(p => ({ ...p, carbsPer100g: e.target.value }))} />
+                <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="kcal/100g" type="number" value={editForm.caloriesPer100g} onChange={e => setEditForm(p => ({ ...p, caloriesPer100g: e.target.value }))} />
+                <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="Protein/100g" type="number" value={editForm.proteinPer100g} onChange={e => setEditForm(p => ({ ...p, proteinPer100g: e.target.value }))} />
+                <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="Fett/100g" type="number" value={editForm.fatPer100g} onChange={e => setEditForm(p => ({ ...p, fatPer100g: e.target.value }))} />
+                <input className="border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-3 py-2 bg-transparent" placeholder="KH/100g" type="number" value={editForm.carbsPer100g} onChange={e => setEditForm(p => ({ ...p, carbsPer100g: e.target.value }))} />
               </div>
             </div>
             <div className="flex gap-2">
-              <button onClick={() => setEditingIng(null)} className="flex-1 bg-gray-100 dark:bg-[#2c2c2e] rounded-xl py-3 text-sm font-medium">Abbrechen</button>
-              <button onClick={saveEdit} className="flex-1 bg-orange-500 text-white rounded-xl py-3 text-sm font-semibold">Speichern</button>
+              <button onClick={() => setEditingIng(null)} className="flex-1 bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl py-3 text-sm font-medium">Abbrechen</button>
+              <button onClick={saveEdit} className="flex-1 bg-[#DD7057] text-[#272233] rounded-xl py-3 text-sm font-semibold">Speichern</button>
             </div>
           </div>
         </div>

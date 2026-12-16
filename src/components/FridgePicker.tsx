@@ -69,23 +69,23 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
 
   return (
     <div
-      className="fixed inset-0 bg-white dark:bg-[#000000] z-50 flex flex-col"
+      className="fixed inset-0 bg-[#3D2228] dark:bg-[#272233] z-50 flex flex-col"
       style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}
       onTouchStart={e => { startX.current = e.touches[0].clientX < 50 ? e.touches[0].clientX : -1; startY.current = e.touches[0].clientY }}
       onTouchEnd={e => { if (startX.current < 0) return; const dx = e.changedTouches[0].clientX - startX.current; if (dx > 80 && dx > Math.abs(e.changedTouches[0].clientY - startY.current)) onClose() }}
     >
       <div className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center justify-between mb-4">
-          <button onClick={onClose} className="text-gray-400 font-medium text-sm">← Zurück</button>
+          <button onClick={onClose} className="text-[#A8968A] font-medium text-sm">← Zurück</button>
           <div className="flex items-center gap-3">
             {selected.size > 0 && (
-              <button onClick={clearAll} className="text-xs text-gray-400 underline">Alles löschen</button>
+              <button onClick={clearAll} className="text-xs text-[#A8968A] underline">Alles löschen</button>
             )}
-            <span className="text-sm text-gray-400">{selected.size} ausgewählt</span>
+            <span className="text-sm text-[#A8968A]">{selected.size} ausgewählt</span>
           </div>
         </div>
         <h2 className="text-xl font-bold mb-1">Was hab ich daheim?</h2>
-        <p className="text-sm text-gray-500 mb-4">Tippe an was du hast — wird für nächstes Mal gespeichert.</p>
+        <p className="text-sm text-[#A8968A] mb-4">Tippe an was du hast — wird für nächstes Mal gespeichert.</p>
 
         {/* Style picker */}
         <div className="flex gap-2 mb-4">
@@ -95,8 +95,8 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
               onClick={() => setStyle(s)}
               className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${
                 style === s
-                  ? 'bg-orange-500 text-white'
-                  : 'bg-gray-100 dark:bg-[#1c1c1e] text-gray-600 dark:text-[#c7c7cc]'
+                  ? 'bg-[#DD7057] text-[#272233]'
+                  : 'bg-[#4A2F36] dark:bg-[#3D2228] text-[#A8968A] dark:text-[#EFE2D6]'
               }`}
             >
               {s}
@@ -111,17 +111,17 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Zutat suchen…"
-            className="w-full border border-gray-200 dark:border-[#48484a] rounded-xl px-4 py-2.5 bg-white dark:bg-[#1c1c1e] placeholder-gray-400"
+            className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-2.5 bg-[#3D2228] dark:bg-[#3D2228] placeholder-[#A8968A]"
           />
           {search && (
-            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">✕</button>
+            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A8968A] text-sm">✕</button>
           )}
         </div>
 
         {cycleEnabled && cyclePhase && (
           <div className="flex items-center gap-2 mb-3 px-1">
             <span className="w-2 h-2 rounded-full bg-pink-400 inline-block shrink-0" />
-            <span className="text-xs text-gray-500">Empfohlen für <strong className="text-pink-500">{cyclePhase}</strong>-Phase</span>
+            <span className="text-xs text-[#A8968A]">Empfohlen für <strong className="text-pink-500">{cyclePhase}</strong>-Phase</span>
           </div>
         )}
 
@@ -134,11 +134,11 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
             if (catIngredients.length === 0) return null
             const selectedCount = catIngredients.filter(i => selected.has(i.id)).length
             return (
-              <div key={cat} className="bg-white dark:bg-[#1c1c1e] rounded-xl overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-gray-100 dark:border-[#38383a] flex items-center justify-between">
+              <div key={cat} className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-[#4A2F36] dark:border-[#4A2F36] flex items-center justify-between">
                   <span className="font-semibold text-sm">{cat}</span>
                   {selectedCount > 0 && (
-                    <span className="text-xs bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded-full">{selectedCount}</span>
+                    <span className="text-xs bg-[#DD7057]/15 dark:bg-[#DD7057]/20 text-[#DD7057] dark:text-[#F4A971] px-2 py-0.5 rounded-full">{selectedCount}</span>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2 p-3">
@@ -154,24 +154,24 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
                         onClick={() => toggle(ing.id)}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
                           isSelected
-                            ? 'bg-orange-500 border-orange-500 text-white'
+                            ? 'bg-[#DD7057] border-[#DD7057] text-[#272233]'
                             : hasAllergen
-                              ? 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-800 text-gray-700 dark:text-[#c7c7cc]'
-                              : 'bg-gray-50 dark:bg-[#2c2c2e] border-gray-200 dark:border-[#48484a] text-gray-700 dark:text-[#c7c7cc]'
+                              ? 'bg-[#CB5A47]/15 dark:bg-[#CB5A47]/20 border-[#CB5A47] dark:border-[#CB5A47] text-[#EFE2D6] dark:text-[#EFE2D6]'
+                              : 'bg-[#4A2F36] dark:bg-[#4A2F36] border-[#4A2F36] dark:border-[#4A2F36] text-[#EFE2D6] dark:text-[#EFE2D6]'
                         }`}
                       >
                         {isSelected && <Check size={12} />}
-                        {ing.isFavorite && !isSelected && <span className="text-yellow-400 text-xs">★</span>}
+                        {ing.isFavorite && !isSelected && <span className="text-[#F4A971] text-xs">★</span>}
                         {ing.name}
                         {seasonal && ' 🍃'}
                         {!isSelected && hasAllergen && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-400 inline-block" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#CB5A47] inline-block" />
                         )}
                         {!isSelected && !hasAllergen && isCycleRec && (
                           <span className="w-1.5 h-1.5 rounded-full bg-pink-400 inline-block" />
                         )}
                         {!isSelected && !hasAllergen && !isCycleRec && tags.length > 0 && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-purple-400 inline-block" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#A87C9B] inline-block" />
                         )}
                       </button>
                     )
@@ -184,10 +184,10 @@ export function FridgePicker({ ingredients, cycleEnabled, cyclePhase, dietaryRes
       </div>
 
       {selected.size > 0 && (
-        <div className="p-4 bg-white dark:bg-[#000000]" style={{ paddingBottom: 'max(var(--safe-bottom), 20px)' }}>
+        <div className="p-4 bg-[#3D2228] dark:bg-[#272233]" style={{ paddingBottom: 'max(var(--safe-bottom), 20px)' }}>
           <button
             onClick={confirm}
-            className="w-full bg-orange-500 text-white rounded-xl py-3.5 font-bold text-base"
+            className="w-full bg-[#DD7057] text-[#272233] rounded-xl py-3.5 font-bold text-base"
           >
             {style} · Meal Builder öffnen →
           </button>

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --safe-top: env(safe-area-inset-top);
   --safe-bottom: max(env(safe-area-inset-bottom), 8px);
 }
@@ -23,13 +24,6 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
-  background-color: #f2f2f7;
-  color: #1c1c1e;
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #000000;
-    color: #ffffff;
-  }
+  background-color: #272233;
+  color: #EFE2D6;
 }
