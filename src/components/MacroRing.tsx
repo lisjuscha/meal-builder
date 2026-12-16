@@ -15,9 +15,9 @@ export function MacroRing({ proteinG, carbsG, fatG, size = 120 }: Props) {
   const circumference = 2 * Math.PI * r
 
   const segments = [
-    { value: proteinG, color: '#ef4444', label: 'Protein' },
-    { value: carbsG,   color: '#3b82f6', label: 'Kohlenhydrate' },
-    { value: fatG,     color: '#92400e', label: 'Fett' },
+    { value: proteinG, color: '#6C8CA6', label: 'Protein' },
+    { value: carbsG,   color: '#F4A971', label: 'Kohlenhydrate' },
+    { value: fatG,     color: '#CB5A47', label: 'Fett' },
   ]
 
   let offset = 0
@@ -32,7 +32,7 @@ export function MacroRing({ proteinG, carbsG, fatG, size = 120 }: Props) {
   return (
     <div className="flex items-center gap-4">
       <svg width={size} height={size} viewBox="0 0 120 120">
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#e5e7eb" strokeWidth="18" />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--border)" strokeWidth="18" />
         {arcs.map(arc => (
           <circle
             key={arc.label}
@@ -49,13 +49,13 @@ export function MacroRing({ proteinG, carbsG, fatG, size = 120 }: Props) {
         <text x={cx} y={cy - 6} textAnchor="middle" fontSize="11" fill="currentColor" className="font-semibold">
           {Math.round(total)}g
         </text>
-        <text x={cx} y={cy + 8} textAnchor="middle" fontSize="9" fill="#9ca3af">Makros</text>
+        <text x={cx} y={cy + 8} textAnchor="middle" fontSize="9" fill="var(--muted)">Makros</text>
       </svg>
       <div className="flex flex-col gap-1 text-xs">
         {segments.map(s => (
           <div key={s.label} className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: s.color }} />
-            <span className="text-[#A8968A] dark:text-[#A8968A]">{s.label}</span>
+            <span className="text-[var(--muted)] dark:text-[var(--muted)]">{s.label}</span>
             <span className="font-medium ml-auto pl-2">{Math.round(s.value)}g</span>
           </div>
         ))}

@@ -16,7 +16,7 @@ const TABS: { id: Tab; icon: typeof Home; label: string }[] = [
 
 export function BottomNav({ active, onChange }: Props) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-10 bg-[#272233] border-t border-[#4A2F36]">
+    <nav className="fixed bottom-0 left-0 right-0 z-10 bg-[var(--bg)] border-t border-[var(--border)]">
       <div className="flex">
         {TABS.map(tab => {
           const Icon = tab.icon
@@ -27,8 +27,8 @@ export function BottomNav({ active, onChange }: Props) {
               onClick={() => onChange(tab.id)}
               className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-medium transition-colors ${
                 isActive
-                  ? 'text-[#F4A971] dark:text-[#F4A971]'
-                  : 'text-[#A8968A] dark:text-[#A8968A]'
+                  ? 'text-[var(--accent-text)] dark:text-[var(--accent-text)]'
+                  : 'text-[var(--muted)] dark:text-[var(--muted)]'
               }`}
             >
               <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />

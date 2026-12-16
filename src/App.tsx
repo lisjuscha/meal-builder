@@ -52,7 +52,7 @@ export default function App() {
   if (!data.ready) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="text-[#A8968A] text-sm">Lädt…</div>
+        <div className="text-[var(--muted)] text-sm">Lädt…</div>
       </div>
     )
   }
@@ -131,7 +131,7 @@ export default function App() {
   }
 
   return (
-    <div className="max-w-md mx-auto h-dvh flex flex-col overflow-hidden bg-[#272233] dark:bg-[#272233]">
+    <div className="max-w-md mx-auto h-dvh flex flex-col overflow-hidden bg-[var(--bg)] dark:bg-[var(--bg)]">
       {/* Overlays */}
       {overlay === 'fridge' && (
         <FridgePicker
@@ -152,7 +152,7 @@ export default function App() {
       )}
       {overlay === 'plan' && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#3D2228] dark:bg-[#272233]"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--surface)] dark:bg-[var(--bg)]"
           style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}
           onTouchStart={onSwipeStart}
           onTouchEnd={e => onSwipeEnd(e, () => setOverlay(null))}
@@ -172,7 +172,7 @@ export default function App() {
       )}
       {overlay === 'builder' && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#272233] dark:bg-[#272233]"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--bg)] dark:bg-[var(--bg)]"
           style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}
           onTouchStart={onSwipeStart}
           onTouchEnd={e => onSwipeEnd(e, () => { setOverlay(null); setBuilderPreload(null) })}
@@ -181,7 +181,7 @@ export default function App() {
             <h1 className="text-xl font-bold">Meal Builder</h1>
             <button
               onClick={() => { setOverlay(null); setBuilderPreload(null) }}
-              className="text-[#F4A971] font-medium text-sm"
+              className="text-[var(--accent-text)] font-medium text-sm"
             >
               Schließen
             </button>

@@ -43,7 +43,7 @@ export function TrendsPage({ meals, ingredients }: Props) {
   return (
     <div>
       <div
-        className="sticky top-0 z-10 bg-[#272233] dark:bg-[#272233] px-4 pb-3"
+        className="sticky top-0 z-10 bg-[var(--bg)] dark:bg-[var(--bg)] px-4 pb-3"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="pt-2">
@@ -56,14 +56,14 @@ export function TrendsPage({ meals, ingredients }: Props) {
       <div className="flex gap-2">
         {(Object.keys(METRIC_LABELS) as Metric[]).map(m => (
           <button key={m} onClick={() => setMetric(m)}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${metric === m ? 'bg-[#DD7057] text-[#272233]' : 'bg-[#4A2F36] dark:bg-[#4A2F36] text-[#A8968A]'}`}>
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${metric === m ? 'bg-[#DD7057] text-[#272233]' : 'bg-[var(--surface2)] dark:bg-[var(--surface2)] text-[var(--muted)]'}`}>
             {METRIC_LABELS[m]}
           </button>
         ))}
       </div>
 
       {/* Bar chart */}
-      <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
+      <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-4">
         <div className="flex items-end gap-2 h-32">
           {days.map(day => (
             <div key={day.date} className="flex-1 flex flex-col items-center gap-1">
@@ -73,7 +73,7 @@ export function TrendsPage({ meals, ingredients }: Props) {
                   style={{ height: `${(day.value / maxVal) * 100}%`, minHeight: day.value > 0 ? '4px' : '0' }}
                 />
               </div>
-              <span className="text-[10px] text-[#A8968A]">{day.label}</span>
+              <span className="text-[10px] text-[var(--muted)]">{day.label}</span>
             </div>
           ))}
         </div>
@@ -81,26 +81,26 @@ export function TrendsPage({ meals, ingredients }: Props) {
 
       {/* Stat cards */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-3 text-center">
+        <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-3 text-center">
           <div className="text-xl font-bold text-[#CB5A47]">{totalMeals}</div>
-          <div className="text-xs text-[#A8968A] mt-0.5">Meals</div>
+          <div className="text-xs text-[var(--muted)] mt-0.5">Meals</div>
         </div>
-        <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-3 text-center">
-          <div className="text-xl font-bold text-[#F4A971]">{Math.round(avgKcal)}</div>
-          <div className="text-xs text-[#A8968A] mt-0.5">Ø kcal/Tag</div>
+        <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-3 text-center">
+          <div className="text-xl font-bold text-[var(--accent-text)]">{Math.round(avgKcal)}</div>
+          <div className="text-xs text-[var(--muted)] mt-0.5">Ø kcal/Tag</div>
         </div>
-        <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-3 text-center">
+        <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-3 text-center">
           <div className="text-xl font-bold text-[#9BA86B]">{coveredCategories}</div>
-          <div className="text-xs text-[#A8968A] mt-0.5">Kategorien</div>
+          <div className="text-xs text-[var(--muted)] mt-0.5">Kategorien</div>
         </div>
       </div>
 
       {/* Best meal */}
       {bestMeal && (
-        <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
-          <div className="text-xs text-[#A8968A] mb-1">Bestes Meal der Woche</div>
+        <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-4">
+          <div className="text-xs text-[var(--muted)] mb-1">Bestes Meal der Woche</div>
           <div className="font-semibold">{bestMeal.generatedRecipe?.title ?? 'Meal'}</div>
-          <div className="flex items-center gap-1 text-[#F4A971] text-sm mt-1">
+          <div className="flex items-center gap-1 text-[var(--accent-text)] text-sm mt-1">
             {'★'.repeat(bestMeal.rating)}
           </div>
         </div>

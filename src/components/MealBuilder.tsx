@@ -105,16 +105,16 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
       const count = Math.max(1, Math.round(grams / ing.gramsPerUnit!))
       return (
         <div className="flex items-center gap-1 shrink-0">
-          <button onClick={() => updateAmount(ing.id, Math.max(ing.gramsPerUnit!, (count - 1) * ing.gramsPerUnit!))} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center text-sm font-bold">−</button>
-          <span className="w-14 text-center text-xs font-semibold text-[#F4A971]">{count} Stk.</span>
-          <button onClick={() => updateAmount(ing.id, (count + 1) * ing.gramsPerUnit!)} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center text-sm font-bold">+</button>
+          <button onClick={() => updateAmount(ing.id, Math.max(ing.gramsPerUnit!, (count - 1) * ing.gramsPerUnit!))} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center text-sm font-bold">−</button>
+          <span className="w-14 text-center text-xs font-semibold text-[var(--accent-text)]">{count} Stk.</span>
+          <button onClick={() => updateAmount(ing.id, (count + 1) * ing.gramsPerUnit!)} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center text-sm font-bold">+</button>
         </div>
       )
     }
 
     return (
       <div className="flex items-center gap-1 shrink-0">
-        <button onClick={() => updateAmount(ing.id, grams - 25)} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center text-sm font-bold">−</button>
+        <button onClick={() => updateAmount(ing.id, grams - 25)} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center text-sm font-bold">−</button>
         {editingGramId === ing.id ? (
           <input
             type="number"
@@ -124,17 +124,17 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
             onBlur={commitGramEdit}
             onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
             autoFocus
-            className="w-14 text-center font-semibold border border-[#DD7057] rounded-lg px-1 bg-[#3D2228] dark:bg-[#4A2F36]"
+            className="w-14 text-center font-semibold border border-[#DD7057] rounded-lg px-1 bg-[var(--surface)] dark:bg-[var(--surface2)]"
           />
         ) : (
           <button
             onClick={() => startGramEdit(ing.id, grams)}
-            className="w-14 text-center text-xs font-semibold text-[#F4A971] underline underline-offset-2"
+            className="w-14 text-center text-xs font-semibold text-[var(--accent-text)] underline underline-offset-2"
           >
             {Math.round(grams)}g
           </button>
         )}
-        <button onClick={() => updateAmount(ing.id, grams + 25)} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center text-sm font-bold">+</button>
+        <button onClick={() => updateAmount(ing.id, grams + 25)} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center text-sm font-bold">+</button>
       </div>
     )
   }
@@ -146,18 +146,18 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
     const seasonal = isInSeason(ing.name)
     const isCycleRec = cycleEnabled && cyclePhase ? isCycleRecommended(ing.name, cyclePhase) : false
     return (
-      <div key={ing.id} className={`px-4 py-2.5 border-b border-[#4A2F36] dark:border-[#4A2F36] last:border-b-0 ${isSelected ? 'bg-[#DD7057]/15 dark:bg-[#DD7057]/20' : ''}`}>
+      <div key={ing.id} className={`px-4 py-2.5 border-b border-[var(--border)] dark:border-[var(--border)] last:border-b-0 ${isSelected ? 'bg-[#DD7057]/15 dark:bg-[#DD7057]/20' : ''}`}>
         <div className="flex items-center gap-3">
           <button
             onClick={() => toggleIngredient(ing)}
-            className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'bg-[#DD7057] border-[#DD7057]' : 'border-[#4A2F36] dark:border-[#4A2F36]'}`}
+            className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'bg-[#DD7057] border-[#DD7057]' : 'border-[var(--border)] dark:border-[var(--border)]'}`}
           >
             {isSelected && <Check size={12} className="text-[#272233]" />}
           </button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1 flex-wrap">
               <span className="text-sm font-medium">{ing.name}</span>
-              {ing.isFavorite && <span className="text-[#F4A971] text-xs">★</span>}
+              {ing.isFavorite && <span className="text-[var(--accent-text)] text-xs">★</span>}
               {seasonal && <span className="text-sm">🍃</span>}
               {dietaryRestrictions && ing.allergens?.some(a => dietaryRestrictions.includes(a)) && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-[#CB5A47]/15 text-[#CB5A47] dark:bg-[#CB5A47]/20 dark:text-[#CB5A47]">
@@ -171,7 +171,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
                 <span key={tag.label} className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${tag.color}`}>{tag.label}</span>
               ))}
             </div>
-            <span className="text-xs text-[#A8968A]">{ing.category} · {Math.round(ing.caloriesPer100g)} kcal/100g</span>
+            <span className="text-xs text-[var(--muted)]">{ing.category} · {Math.round(ing.caloriesPer100g)} kcal/100g</span>
           </div>
           {isSelected && renderGramControl(ing, entry)}
         </div>
@@ -187,7 +187,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
           {MEAL_TYPES.map(t => (
             <button key={t} onClick={() => setMealType(t)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                mealType === t ? 'bg-[#DD7057] text-[#272233]' : 'bg-[#4A2F36] dark:bg-[#4A2F36] text-[#A8968A] dark:text-[#EFE2D6]'
+                mealType === t ? 'bg-[#DD7057] text-[#272233]' : 'bg-[var(--surface2)] dark:bg-[var(--surface2)] text-[var(--muted)] dark:text-[var(--text)]'
               }`}>
               {t}
             </button>
@@ -203,10 +203,10 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Zutat suchen…"
-            className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-2.5 bg-[#3D2228] dark:bg-[#3D2228] placeholder-[#A8968A]"
+            className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-4 py-2.5 bg-[var(--surface)] dark:bg-[var(--surface)] placeholder-[var(--muted)]"
           />
           {search && (
-            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A8968A] text-sm">✕</button>
+            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] text-sm">✕</button>
           )}
         </div>
       </div>
@@ -214,9 +214,9 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
       {search.trim() ? (
         <div className="px-4">
           {filteredIngredients.length === 0 ? (
-            <div className="text-center text-sm text-[#A8968A] py-8">Keine Zutaten gefunden</div>
+            <div className="text-center text-sm text-[var(--muted)] py-8">Keine Zutaten gefunden</div>
           ) : (
-            <div className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl overflow-hidden">
+            <div className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl overflow-hidden">
               {filteredIngredients.map(ing => renderIngredientRow(ing))}
             </div>
           )}
@@ -228,7 +228,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
           const isOpen = openCat === cat
           const selectedInCat = selected.filter(e => e.ingredient.category === cat).length
           return (
-            <div key={cat} className="bg-[#3D2228] dark:bg-[#3D2228] rounded-xl overflow-hidden">
+            <div key={cat} className="bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl overflow-hidden">
               <button
                 onClick={() => setOpenCat(isOpen ? null : cat)}
                 className="w-full flex items-center justify-between px-4 py-3"
@@ -236,15 +236,15 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
                 <span className="font-semibold text-sm">
                   {cat}
                   {selectedInCat > 0 && (
-                    <span className="ml-2 text-xs bg-[#DD7057]/15 text-[#DD7057] dark:bg-[#DD7057]/20 dark:text-[#F4A971] px-2 py-0.5 rounded-full">
+                    <span className="ml-2 text-xs bg-[#DD7057]/15 text-[var(--accent-text)] dark:bg-[#DD7057]/20 dark:text-[var(--accent-text)] px-2 py-0.5 rounded-full">
                       {selectedInCat}
                     </span>
                   )}
                 </span>
-                {isOpen ? <ChevronUp size={16} className="text-[#A8968A]" /> : <ChevronDown size={16} className="text-[#A8968A]" />}
+                {isOpen ? <ChevronUp size={16} className="text-[var(--muted)]" /> : <ChevronDown size={16} className="text-[var(--muted)]" />}
               </button>
               {isOpen && (
-                <div className="border-t border-[#4A2F36] dark:border-[#4A2F36]">
+                <div className="border-t border-[var(--border)] dark:border-[var(--border)]">
                   {catIngredients.map(ing => renderIngredientRow(ing))}
                 </div>
               )}
@@ -256,23 +256,23 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
 
       {/* Live macros */}
       {selected.length > 0 && (
-        <div className="mx-4 mt-4 bg-[#3D2228] dark:bg-[#3D2228] rounded-xl p-4">
+        <div className="mx-4 mt-4 bg-[var(--surface)] dark:bg-[var(--surface)] rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
             <span className="font-semibold text-sm">Nährwerte (live)</span>
-            <div className="flex items-center gap-1 text-sm text-[#A8968A]">
-              <Flame size={14} className="text-[#F4A971]" />
+            <div className="flex items-center gap-1 text-sm text-[var(--muted)]">
+              <Flame size={14} className="text-[var(--accent-text)]" />
               {Math.round(totalKcal)} kcal
             </div>
           </div>
           <MacroRing proteinG={totalProtein} carbsG={totalCarbs} fatG={totalFat} size={100} />
 
           {/* Portions */}
-          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#4A2F36] dark:border-[#4A2F36]">
-            <span className="text-sm text-[#A8968A]">Portionen</span>
+          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[var(--border)] dark:border-[var(--border)]">
+            <span className="text-sm text-[var(--muted)]">Portionen</span>
             <div className="flex items-center gap-2 ml-auto">
-              <button onClick={() => setPortionCount(p => Math.max(1, p - 1))} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center font-bold">−</button>
+              <button onClick={() => setPortionCount(p => Math.max(1, p - 1))} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center font-bold">−</button>
               <span className="w-6 text-center font-semibold">{portionCount}</span>
-              <button onClick={() => setPortionCount(p => Math.min(6, p + 1))} className="w-7 h-7 rounded-full bg-[#4A2F36] dark:bg-[#4A2F36] flex items-center justify-center font-bold">+</button>
+              <button onClick={() => setPortionCount(p => Math.min(6, p + 1))} className="w-7 h-7 rounded-full bg-[var(--surface2)] dark:bg-[var(--surface2)] flex items-center justify-center font-bold">+</button>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
             </button>
             <button
               onClick={cycleStyle}
-              className="bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl px-4 py-3 font-semibold text-sm flex items-center gap-1"
+              className="bg-[var(--surface2)] dark:bg-[var(--surface2)] rounded-xl px-4 py-3 font-semibold text-sm flex items-center gap-1"
               title={`Stil: ${style}`}
             >
               <RotateCcw size={16} /> {style}
@@ -298,7 +298,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
           </div>
           <button
             onClick={() => setShowTemplateSave(true)}
-            className="w-full bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl py-3 font-medium text-sm flex items-center justify-center gap-2 text-[#A8968A] dark:text-[#EFE2D6]"
+            className="w-full bg-[var(--surface2)] dark:bg-[var(--surface2)] rounded-xl py-3 font-medium text-sm flex items-center justify-center gap-2 text-[var(--muted)] dark:text-[var(--text)]"
           >
             <BookmarkPlus size={15} /> Als Vorlage speichern
           </button>
@@ -308,10 +308,10 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
       {/* Template save modal */}
       {showTemplateSave && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end" onClick={() => setShowTemplateSave(false)}>
-          <div className="bg-[#3D2228] dark:bg-[#3D2228] w-full rounded-t-3xl p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-[var(--surface)] dark:bg-[var(--surface)] w-full rounded-t-3xl p-6" onClick={e => e.stopPropagation()}>
             <h3 className="font-bold text-lg mb-4">Vorlage speichern</h3>
             <input
-              className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-3 bg-transparent mb-4"
+              className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-4 py-3 bg-transparent mb-4"
               placeholder="Name der Vorlage (optional)"
               value={templateTitle}
               onChange={e => setTemplateTitle(e.target.value)}
@@ -336,14 +336,14 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
 
       {/* Recipe modal */}
       {showRecipe && recipe && (
-        <div className="fixed inset-0 bg-[#3D2228] dark:bg-[#272233] z-50 overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--surface)] dark:bg-[var(--bg)] z-50 overflow-y-auto">
           <div className="px-4 pb-4" style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}>
             <div className="flex items-center justify-between mb-4">
-              <button onClick={() => setShowRecipe(false)} className="text-[#A8968A] font-medium text-sm">← Zurück</button>
-              <span className="text-xs text-[#A8968A] flex items-center gap-1"><Clock size={12} /> {recipe.estimatedTimeMinutes} min</span>
+              <button onClick={() => setShowRecipe(false)} className="text-[var(--muted)] font-medium text-sm">← Zurück</button>
+              <span className="text-xs text-[var(--muted)] flex items-center gap-1"><Clock size={12} /> {recipe.estimatedTimeMinutes} min</span>
             </div>
             <h2 className="text-xl font-bold mb-1">{recipe.title}</h2>
-            <p className="text-sm text-[#A8968A] mb-4">{mealType} · {portionCount} {portionCount === 1 ? 'Portion' : 'Portionen'} · {Math.round(recipe.totalCalories)} kcal</p>
+            <p className="text-sm text-[var(--muted)] mb-4">{mealType} · {portionCount} {portionCount === 1 ? 'Portion' : 'Portionen'} · {Math.round(recipe.totalCalories)} kcal</p>
             <div className="mb-6">
               <MacroRing proteinG={recipe.totalProtein} carbsG={recipe.totalCarbs} fatG={recipe.totalFat} />
             </div>
@@ -351,7 +351,7 @@ export function MealBuilder({ ingredients, initialEntries = [], initialMealType 
             <ul className="space-y-1 mb-6">
               {recipe.ingredientList.map((item, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm">
-                  <span className="text-[#F4A971] mt-0.5 shrink-0">·</span>
+                  <span className="text-[var(--accent-text)] mt-0.5 shrink-0">·</span>
                   <span>{item}</span>
                 </li>
               ))}

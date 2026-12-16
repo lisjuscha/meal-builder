@@ -34,7 +34,7 @@ const HEALTH_TAG_RULES: { keywords: string[]; tag: HealthTag }[] = [
   { keywords: ['beeren', 'spinat', 'paprika', 'brokkoli', 'kurkuma'], tag: { label: 'Antioxidantien', color: 'bg-[#A87C9B]/15 text-[#A87C9B]' } },
   { keywords: ['chiasamen', 'haferflocken', 'linsen', 'quinoa', 'vollkornnudeln', 'avocado'], tag: { label: 'Ballaststoffreich', color: 'bg-[#9BA86B]/15 text-[#9BA86B]' } },
   { keywords: ['spinat', 'linsen', 'rinderhack', 'tofu', 'kürbiskerne'], tag: { label: 'Eisenreich', color: 'bg-[#CB5A47]/15 text-[#CB5A47]' } },
-  { keywords: ['paprika', 'zitrone', 'brokkoli', 'spinat', 'beeren'], tag: { label: 'Vitamin C', color: 'bg-[#DD7057]/15 text-[#DD7057]' } },
+  { keywords: ['paprika', 'zitrone', 'brokkoli', 'spinat', 'beeren'], tag: { label: 'Vitamin C', color: 'bg-[#DD7057]/15 text-[var(--accent-text)]' } },
 ]
 
 export function getHealthTags(ingredient: Ingredient): HealthTag[] {

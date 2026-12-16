@@ -24,16 +24,16 @@ export function CookingSession({ recipe, onClose }: Props) {
   }, [])
 
   return (
-    <div className="fixed inset-0 bg-[#272233] z-[100] flex flex-col text-[#EFE2D6]">
+    <div className="fixed inset-0 bg-[var(--bg)] z-[100] flex flex-col text-[var(--text)]">
       {/* Header */}
       <div className="flex items-center justify-between px-4 pt-12 pb-4">
-        <button onClick={onClose} className="text-[#A8968A] text-sm">Beenden</button>
-        <span className="text-sm text-[#A8968A]">{step + 1} / {total}</span>
+        <button onClick={onClose} className="text-[var(--muted)] text-sm">Beenden</button>
+        <span className="text-sm text-[var(--muted)]">{step + 1} / {total}</span>
       </div>
 
       {/* Progress bar */}
       <div className="px-4 mb-6">
-        <div className="w-full h-1 bg-[#3D2228] rounded-full overflow-hidden">
+        <div className="w-full h-1 bg-[var(--surface)] rounded-full overflow-hidden">
           <div className="h-full bg-[#DD7057] rounded-full transition-all" style={{ width: `${((step + 1) / total) * 100}%` }} />
         </div>
       </div>
@@ -41,7 +41,7 @@ export function CookingSession({ recipe, onClose }: Props) {
       {/* Step */}
       <div className="flex-1 flex items-center px-6">
         <div>
-          <div className="text-5xl font-bold text-[#F4A971] mb-6">{step + 1}</div>
+          <div className="text-5xl font-bold text-[var(--accent-text)] mb-6">{step + 1}</div>
           <p className="text-xl leading-relaxed">{recipe.steps[step].text}</p>
         </div>
       </div>
@@ -51,7 +51,7 @@ export function CookingSession({ recipe, onClose }: Props) {
         <button
           onClick={() => setStep(s => Math.max(0, s - 1))}
           disabled={step === 0}
-          className="flex-1 bg-[#3D2228] disabled:opacity-30 rounded-2xl py-4 flex items-center justify-center"
+          className="flex-1 bg-[var(--surface)] disabled:opacity-30 rounded-2xl py-4 flex items-center justify-center"
         >
           <ChevronLeft size={28} />
         </button>

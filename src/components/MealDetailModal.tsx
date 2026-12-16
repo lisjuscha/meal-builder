@@ -6,7 +6,7 @@ import { getNutritionRating } from '../utils/recipeGenerator'
 import { CookingSession } from './CookingSession'
 
 const TRAFFIC_LABEL = { green: 'Ausgewogen', yellow: 'Okay', red: 'Verbesserungswürdig' }
-const TRAFFIC_COLORS = { green: 'text-[#9BA86B] bg-[#9BA86B]/15 dark:bg-[#9BA86B]/20', yellow: 'text-[#F4A971] bg-[#F4A971]/15 dark:bg-[#F4A971]/20', red: 'text-[#CB5A47] bg-[#CB5A47]/15 dark:bg-[#CB5A47]/20' }
+const TRAFFIC_COLORS = { green: 'text-[#9BA86B] bg-[#9BA86B]/15 dark:bg-[#9BA86B]/20', yellow: 'text-[var(--accent-text)] bg-[#F4A971]/15 dark:bg-[#F4A971]/20', red: 'text-[#CB5A47] bg-[#CB5A47]/15 dark:bg-[#CB5A47]/20' }
 
 interface Props {
   meal: Meal
@@ -38,20 +38,20 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
 
   return (
     <div
-      className="fixed inset-0 bg-[#3D2228] dark:bg-[#272233] z-50 flex flex-col"
+      className="fixed inset-0 bg-[var(--surface)] dark:bg-[var(--bg)] z-50 flex flex-col"
       onTouchStart={e => { if (e.touches[0].clientX < 50) { startX.current = e.touches[0].clientX; startY.current = e.touches[0].clientY } else { startX.current = -1 } }}
       onTouchEnd={e => { const dx = e.changedTouches[0].clientX - startX.current; const dy = Math.abs(e.changedTouches[0].clientY - startY.current); if (startX.current >= 0 && dx > 80 && dx > dy) onClose() }}
     >
       <div className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center justify-between mb-4">
-          <button onClick={onClose} className="text-[#A8968A] font-medium text-sm">← Zurück</button>
+          <button onClick={onClose} className="text-[var(--muted)] font-medium text-sm">← Zurück</button>
           <button onClick={onDelete} className="text-[#CB5A47]"><Trash2 size={18} /></button>
         </div>
 
         {recipe ? (
           <>
             <h2 className="text-xl font-bold mb-1">{recipe.title}</h2>
-            <p className="text-sm text-[#A8968A] mb-3">{meal.mealType} · {new Date(meal.createdAt).toLocaleDateString('de')}</p>
+            <p className="text-sm text-[var(--muted)] mb-3">{meal.mealType} · {new Date(meal.createdAt).toLocaleDateString('de')}</p>
 
             {trafficRating && (
               <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mb-4 ${TRAFFIC_COLORS[trafficRating]}`}>
@@ -63,7 +63,7 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
               <MacroRing proteinG={recipe.totalProtein} carbsG={recipe.totalCarbs} fatG={recipe.totalFat} />
             </div>
 
-            <div className="text-sm text-[#A8968A] mb-4 flex gap-4">
+            <div className="text-sm text-[var(--muted)] mb-4 flex gap-4">
               <span>🔥 {Math.round(recipe.totalCalories)} kcal</span>
               <span>⏱ {recipe.estimatedTimeMinutes} min</span>
               <span>🍽 {meal.portionCount} {meal.portionCount === 1 ? 'Portion' : 'Portionen'}</span>
@@ -89,19 +89,19 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
         ) : (
           <>
             <h2 className="text-xl font-bold mb-1">Meal</h2>
-            <p className="text-sm text-[#A8968A] mb-4">{meal.mealType} · {new Date(meal.createdAt).toLocaleDateString('de')}</p>
+            <p className="text-sm text-[var(--muted)] mb-4">{meal.mealType} · {new Date(meal.createdAt).toLocaleDateString('de')}</p>
           </>
         )}
 
         {/* Ingredients */}
         <h3 className="font-semibold mb-2">Zutaten</h3>
-        <div className="bg-[#4A2F36] dark:bg-[#3D2228] rounded-xl overflow-hidden mb-6">
+        <div className="bg-[var(--surface2)] dark:bg-[var(--surface)] rounded-xl overflow-hidden mb-6">
           {meal.ingredientEntries.map((entry, i) => {
             const ing = ingMap.get(entry.ingredientId)
             return (
-              <div key={i} className="flex items-center justify-between px-4 py-2.5 border-b border-[#4A2F36] dark:border-[#4A2F36] last:border-b-0 text-sm">
+              <div key={i} className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] dark:border-[var(--border)] last:border-b-0 text-sm">
                 <span>{ing?.name ?? entry.ingredientId}</span>
-                <span className="text-[#A8968A]">{Math.round(entry.amountGrams)} g</span>
+                <span className="text-[var(--muted)]">{Math.round(entry.amountGrams)} g</span>
               </div>
             )
           })}
@@ -112,12 +112,12 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
         <div className="flex gap-2 mb-3">
           {[1, 2, 3, 4, 5].map(n => (
             <button key={n} onClick={() => setRating(n)}>
-              <Star size={28} className={n <= rating ? 'text-[#F4A971] fill-[#F4A971]' : 'text-[#A8968A]'} />
+              <Star size={28} className={n <= rating ? 'text-[var(--accent-text)] fill-[#F4A971]' : 'text-[var(--muted)]'} />
             </button>
           ))}
         </div>
         <textarea
-          className="w-full border border-[#4A2F36] dark:border-[#4A2F36] rounded-xl px-4 py-3 text-sm bg-transparent mb-4 resize-none"
+          className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-4 py-3 text-sm bg-transparent mb-4 resize-none"
           rows={3}
           placeholder="Notiz (optional)"
           value={note}
@@ -128,10 +128,10 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
         </button>
 
         <div className="flex gap-2">
-          <button onClick={() => onAddToShopping(meal)} className="flex-1 bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">
+          <button onClick={() => onAddToShopping(meal)} className="flex-1 bg-[var(--surface2)] dark:bg-[var(--surface2)] rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">
             <ShoppingCart size={15} /> Einkaufsliste
           </button>
-          <button onClick={onReuse} className="flex-1 bg-[#4A2F36] dark:bg-[#4A2F36] rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">
+          <button onClick={onReuse} className="flex-1 bg-[var(--surface2)] dark:bg-[var(--surface2)] rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">
             <RotateCcw size={15} /> Wiederholen
           </button>
         </div>
