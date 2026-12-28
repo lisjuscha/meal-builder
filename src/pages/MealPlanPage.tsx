@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { Plus, ChevronRight, Flame, RotateCcw } from 'lucide-react'
 import type { Meal, MealType, PlannedMeal } from '../types'
+import { isoDate } from '../utils'
 
 const MEAL_TYPES: MealType[] = ['Frühstück', 'Mittagessen', 'Abendessen', 'Snack']
 
@@ -14,7 +15,7 @@ function getPlanDays(weekStartsOn: number, planDays: number) {
     const d = new Date(start)
     d.setDate(start.getDate() + i)
     days.push({
-      date: d.toISOString().slice(0, 10),
+      date: isoDate(d),
       label: d.toLocaleDateString('de', { weekday: 'long', day: 'numeric', month: 'numeric' }),
     })
   }

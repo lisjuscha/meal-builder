@@ -61,11 +61,22 @@ export function formatKcal(kcal: number): string {
 }
 
 export function todayKey(): string {
-  return new Date().toISOString().slice(0, 10)
+  return isoDate(new Date())
 }
 
 export function isoDate(date: Date): string {
-  return date.toISOString().slice(0, 10)
+  // Local calendar date — bound to the time zone the user is currently in.
+  // NOT toISOString(), which is UTC and would bucket late-evening entries
+  // onto the wrong day in UTC+ zones (e.g. Germany).
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/** Local calendar day (YYYY-MM-DD) of an ISO timestamp such as meal.createdAt. */
+export function localDayOf(isoTimestamp: string): string {
+  return isoDate(new Date(isoTimestamp))
 }
 
 const CYCLE_PHASE_KEYWORDS: Record<string, string[]> = {

@@ -2,6 +2,7 @@ import { useRef, useState, useMemo } from 'react'
 import { FileText } from 'lucide-react'
 import type { Ingredient, IngredientCategory } from '../types'
 import { exportAllData, importAllData } from '../db'
+import { isoDate } from '../utils'
 
 const CATEGORIES: IngredientCategory[] = ['Protein', 'Kohlenhydrate', 'Gemüse', 'Obst', 'Milchprodukt', 'Fett', 'Gewürz']
 
@@ -59,7 +60,7 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `meal-backup-${new Date().toISOString().slice(0, 10)}.json`
+      a.download = `meal-backup-${isoDate(new Date())}.json`
       a.click()
       URL.revokeObjectURL(url)
       setBackupStatus('Backup gespeichert')

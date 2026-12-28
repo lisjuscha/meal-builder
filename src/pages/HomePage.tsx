@@ -3,7 +3,7 @@ import { Droplets, AlertTriangle, ChevronRight, Trash2, Refrigerator, Calendar }
 import type { Meal, MealTemplate, Ingredient } from '../types'
 import { MacroRing } from '../components/MacroRing'
 import { getNutritionRating } from '../utils/recipeGenerator'
-import { todayKey } from '../utils'
+import { todayKey, localDayOf } from '../utils'
 import { MealDetailModal } from '../components/MealDetailModal'
 
 const TRAFFIC_COLORS = { green: 'bg-[#9BA86B]', yellow: 'bg-[#F4A971]', red: 'bg-[#CB5A47]' }
@@ -41,7 +41,7 @@ export function HomePage({ meals, templates, ingredients, dailyKcalGoal, protein
     localStorage.setItem('water', JSON.stringify({ date: todayKey(), ml: next }))
   }
 
-  const todaysMeals = useMemo(() => meals.filter(m => m.createdAt.startsWith(todayKey())), [meals])
+  const todaysMeals = useMemo(() => meals.filter(m => localDayOf(m.createdAt) === todayKey()), [meals])
 
   const totals = useMemo(() => todaysMeals.reduce(
     (acc, meal) => {

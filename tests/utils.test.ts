@@ -6,6 +6,7 @@ import {
   getHealthTags,
   isCycleRecommended,
   isoDate,
+  localDayOf,
 } from '../src/utils'
 import type { Ingredient } from '../src/types'
 
@@ -55,10 +56,14 @@ describe('isCycleRecommended', () => {
   })
 })
 
-describe('isoDate (current behaviour — see flagged UTC finding)', () => {
-  it('derives a YYYY-MM-DD string from a Date', () => {
-    // NOTE: current impl uses toISOString() (UTC). This test pins today's
-    // behaviour; see the flagged finding about local-vs-UTC day bucketing.
-    expect(isoDate(new Date(Date.UTC(2026, 0, 15, 12, 0, 0)))).toBe('2026-01-15')
+describe('isoDate / localDayOf (local, time-zone bound)', () => {
+  it('formats the LOCAL calendar date of a Date', () => {
+    // Local-constructed date → same Y-M-D in any time zone (no UTC shift).
+    expect(isoDate(new Date(2026, 0, 15))).toBe('2026-01-15')
+    expect(isoDate(new Date(2026, 11, 31))).toBe('2026-12-31')
+  })
+  it('localDayOf returns the local day of an ISO timestamp', () => {
+    // A local-midday instant stays on the same local day everywhere.
+    expect(localDayOf(new Date(2026, 5, 20, 12, 0, 0).toISOString())).toBe('2026-06-20')
   })
 })

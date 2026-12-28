@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Meal, Ingredient } from '../types'
+import { isoDate, localDayOf } from '../utils'
 
 interface Props { meals: Meal[]; ingredients: Ingredient[] }
 
@@ -16,9 +17,9 @@ export function TrendsPage({ meals, ingredients }: Props) {
     for (let i = 6; i >= 0; i--) {
       const d = new Date()
       d.setDate(d.getDate() - i)
-      const key = d.toISOString().slice(0, 10)
+      const key = isoDate(d)
       const label = d.toLocaleDateString('de', { weekday: 'short' })
-      const dayMeals = meals.filter(m => m.createdAt.startsWith(key))
+      const dayMeals = meals.filter(m => localDayOf(m.createdAt) === key)
       const value = dayMeals.reduce((sum, m) => {
         if (metric === 'kcal') return sum + (m.generatedRecipe?.totalCalories ?? 0)
         if (metric === 'protein') return sum + (m.generatedRecipe?.totalProtein ?? 0)
@@ -30,12 +31,12 @@ export function TrendsPage({ meals, ingredients }: Props) {
   }, [meals, metric])
 
   const maxVal = Math.max(...days.map(d => d.value), 1)
-  const avgKcal = days.reduce((s, d) => s + (meals.filter(m => m.createdAt.startsWith(d.date)).reduce((a, m) => a + (m.generatedRecipe?.totalCalories ?? 0), 0)), 0) / 7
-  const totalMeals = meals.filter(m => days.some(d => m.createdAt.startsWith(d.date))).length
+  const avgKcal = days.reduce((s, d) => s + (meals.filter(m => localDayOf(m.createdAt) === d.date).reduce((a, m) => a + (m.generatedRecipe?.totalCalories ?? 0), 0)), 0) / 7
+  const totalMeals = meals.filter(m => days.some(d => localDayOf(m.createdAt) === d.date)).length
   const bestMeal = meals.filter(m => m.rating > 0).sort((a, b) => b.rating - a.rating)[0]
 
   const coveredCategories = useMemo(() => {
-    const weekMeals = meals.filter(m => days.some(d => m.createdAt.startsWith(d.date)))
+    const weekMeals = meals.filter(m => days.some(d => localDayOf(m.createdAt) === d.date))
     const cats = new Set(weekMeals.flatMap(m => m.ingredientEntries.map(e => ingMap.get(e.ingredientId)?.category).filter(Boolean)))
     return cats.size
   }, [meals, days, ingMap])
