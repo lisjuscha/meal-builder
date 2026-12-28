@@ -22,6 +22,7 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
   const [rating, setRating] = useState(meal.rating)
   const [note, setNote] = useState(meal.note)
   const [cooking, setCooking] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
   const startX = useRef(0)
   const startY = useRef(0)
   const ingMap = new Map(ingredients.map(i => [i.id, i]))
@@ -49,7 +50,14 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
       <div className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center justify-between mb-4">
           <button onClick={onClose} className="text-[var(--muted)] font-medium text-sm">← Zurück</button>
-          <button onClick={onDelete} className="text-[#CB5A47]"><Trash2 size={18} /></button>
+          {confirmDelete ? (
+            <div className="flex items-center gap-2">
+              <button onClick={() => setConfirmDelete(false)} className="text-[var(--muted)] text-sm font-medium px-2 py-1">Abbrechen</button>
+              <button onClick={onDelete} className="text-[#CB5A47] text-sm font-semibold px-2 py-1">Löschen?</button>
+            </div>
+          ) : (
+            <button onClick={() => setConfirmDelete(true)} aria-label="Mahlzeit löschen" className="text-[#CB5A47] p-2 -mr-2"><Trash2 size={18} /></button>
+          )}
         </div>
 
         {recipe ? (
