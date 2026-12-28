@@ -38,7 +38,11 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mahlzeit-Details"
       className="fixed inset-0 bg-[var(--surface)] dark:bg-[var(--bg)] z-50 flex flex-col"
+      style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}
       onTouchStart={e => { if (e.touches[0].clientX < 50) { startX.current = e.touches[0].clientX; startY.current = e.touches[0].clientY } else { startX.current = -1 } }}
       onTouchEnd={e => { const dx = e.changedTouches[0].clientX - startX.current; const dy = Math.abs(e.changedTouches[0].clientY - startY.current); if (startX.current >= 0 && dx > 80 && dx > dy) onClose() }}
     >

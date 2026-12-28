@@ -66,6 +66,9 @@ export function RecipeImport({ ingredients, onConfirm, onClose }: Props) {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Rezept importieren"
       className="fixed inset-0 bg-[var(--surface)] dark:bg-[var(--bg)] z-50 flex flex-col"
       style={{ paddingTop: 'calc(var(--safe-top) + 8px)' }}
       onTouchStart={e => { startX.current = e.touches[0].clientX < 50 ? e.touches[0].clientX : -1; startY.current = e.touches[0].clientY }}
