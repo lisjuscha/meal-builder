@@ -157,7 +157,7 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
         <h2 className="font-semibold mb-3">Tägliches Kalorienziel</h2>
         <div className="flex gap-2">
           <input
-            type="number"
+            type="number" inputMode="decimal"
             value={goal}
             onChange={e => setGoal(e.target.value)}
             className="flex-1 border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-4 py-2.5 bg-transparent"
@@ -175,19 +175,19 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
         <div className="grid grid-cols-2 gap-2 mb-3">
           <div>
             <label className="text-xs text-[var(--muted)] mb-1 block">Protein (g)</label>
-            <input type="number" value={protein} onChange={e => setProtein(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="150" />
+            <input type="number" inputMode="decimal" value={protein} onChange={e => setProtein(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="150" />
           </div>
           <div>
             <label className="text-xs text-[var(--muted)] mb-1 block">Kohlenhydrate (g)</label>
-            <input type="number" value={carbs} onChange={e => setCarbs(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="250" />
+            <input type="number" inputMode="decimal" value={carbs} onChange={e => setCarbs(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="250" />
           </div>
           <div>
             <label className="text-xs text-[var(--muted)] mb-1 block">Fett (g)</label>
-            <input type="number" value={fat} onChange={e => setFat(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="70" />
+            <input type="number" inputMode="decimal" value={fat} onChange={e => setFat(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="70" />
           </div>
           <div>
             <label className="text-xs text-[var(--muted)] mb-1 block">Wasser (ml)</label>
-            <input type="number" value={water} onChange={e => setWater(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="2000" />
+            <input type="number" inputMode="decimal" value={water} onChange={e => setWater(e.target.value)} className="w-full border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="2000" />
           </div>
         </div>
         <button onClick={saveMacroGoals} className="w-full bg-[#DD7057] text-[#272233] rounded-xl py-2.5 text-sm font-medium">
@@ -299,10 +299,10 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
               {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <div className="grid grid-cols-2 gap-2">
-              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="kcal/100g" type="number" value={newIng.caloriesPer100g} onChange={e => setNewIng(p => ({ ...p, caloriesPer100g: e.target.value }))} />
-              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="Protein/100g" type="number" value={newIng.proteinPer100g} onChange={e => setNewIng(p => ({ ...p, proteinPer100g: e.target.value }))} />
-              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="Fett/100g" type="number" value={newIng.fatPer100g} onChange={e => setNewIng(p => ({ ...p, fatPer100g: e.target.value }))} />
-              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="KH/100g" type="number" value={newIng.carbsPer100g} onChange={e => setNewIng(p => ({ ...p, carbsPer100g: e.target.value }))} />
+              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="kcal/100g" type="number" inputMode="decimal" value={newIng.caloriesPer100g} onChange={e => setNewIng(p => ({ ...p, caloriesPer100g: e.target.value }))} />
+              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="Protein/100g" type="number" inputMode="decimal" value={newIng.proteinPer100g} onChange={e => setNewIng(p => ({ ...p, proteinPer100g: e.target.value }))} />
+              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="Fett/100g" type="number" inputMode="decimal" value={newIng.fatPer100g} onChange={e => setNewIng(p => ({ ...p, fatPer100g: e.target.value }))} />
+              <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-lg px-3 py-2 bg-[var(--surface)] dark:bg-[var(--surface)]" placeholder="KH/100g" type="number" inputMode="decimal" value={newIng.carbsPer100g} onChange={e => setNewIng(p => ({ ...p, carbsPer100g: e.target.value }))} />
             </div>
             <button onClick={addIngredient} className="w-full bg-[#DD7057] text-[#272233] rounded-lg py-2 text-sm font-medium">Zutat speichern</button>
           </div>
@@ -384,10 +384,10 @@ export function SettingsPage({ dailyKcalGoal, onGoalChange, proteinGoalG, onProt
                 onChange={e => setEditForm(p => ({ ...p, name: e.target.value }))}
               />
               <div className="grid grid-cols-2 gap-2">
-                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="kcal/100g" type="number" value={editForm.caloriesPer100g} onChange={e => setEditForm(p => ({ ...p, caloriesPer100g: e.target.value }))} />
-                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="Protein/100g" type="number" value={editForm.proteinPer100g} onChange={e => setEditForm(p => ({ ...p, proteinPer100g: e.target.value }))} />
-                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="Fett/100g" type="number" value={editForm.fatPer100g} onChange={e => setEditForm(p => ({ ...p, fatPer100g: e.target.value }))} />
-                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="KH/100g" type="number" value={editForm.carbsPer100g} onChange={e => setEditForm(p => ({ ...p, carbsPer100g: e.target.value }))} />
+                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="kcal/100g" type="number" inputMode="decimal" value={editForm.caloriesPer100g} onChange={e => setEditForm(p => ({ ...p, caloriesPer100g: e.target.value }))} />
+                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="Protein/100g" type="number" inputMode="decimal" value={editForm.proteinPer100g} onChange={e => setEditForm(p => ({ ...p, proteinPer100g: e.target.value }))} />
+                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="Fett/100g" type="number" inputMode="decimal" value={editForm.fatPer100g} onChange={e => setEditForm(p => ({ ...p, fatPer100g: e.target.value }))} />
+                <input className="border border-[var(--border)] dark:border-[var(--border)] rounded-xl px-3 py-2 bg-transparent" placeholder="KH/100g" type="number" inputMode="decimal" value={editForm.carbsPer100g} onChange={e => setEditForm(p => ({ ...p, carbsPer100g: e.target.value }))} />
               </div>
             </div>
             <div className="flex gap-2">

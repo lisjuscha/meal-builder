@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import { BottomNav } from './components/BottomNav'
 import { MealBuilder } from './components/MealBuilder'
 import { FridgePicker } from './components/FridgePicker'
@@ -37,6 +37,11 @@ export default function App() {
 
   const data = useAppData()
   const ingMap = useMemo(() => new Map(data.ingredients.map(i => [i.id, i])), [data.ingredients])
+
+  // Ask the browser to keep IndexedDB from being evicted under storage pressure.
+  useEffect(() => {
+    navigator.storage?.persist?.().catch(() => {})
+  }, [])
 
   const builderInitialEntries: SelectedEntry[] = useMemo(() => {
     if (!builderPreload) return []
