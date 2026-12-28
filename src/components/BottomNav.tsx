@@ -20,8 +20,9 @@ export function BottomNav({ active, onChange }: Props) {
       className="fixed inset-x-0 bottom-0 z-20 pointer-events-none"
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 8px)' }}
     >
-      {/* Liquid-glass floating bar: translucent surface + backdrop blur. */}
-      <div className="pointer-events-auto mx-3 flex rounded-[22px] border border-white/50 dark:border-white/10 bg-[var(--surface)]/70 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
+      {/* Liquid-glass floating bar: neutral frosted material, adapts to the
+          background via blur — no colour tint, no saturation boost. */}
+      <div className="pointer-events-auto mx-3 flex rounded-[22px] border border-black/[0.06] dark:border-white/[0.12] bg-white/70 dark:bg-white/[0.12] shadow-lg shadow-black/5 backdrop-blur-xl">
         {TABS.map(tab => {
           const Icon = tab.icon
           const isActive = tab.id === active
@@ -32,7 +33,7 @@ export function BottomNav({ active, onChange }: Props) {
               aria-current={isActive ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-medium transition-colors ${
                 isActive
-                  ? 'text-[var(--accent-text)]'
+                  ? 'text-[var(--text)]'
                   : 'text-[var(--muted)]'
               }`}
             >
