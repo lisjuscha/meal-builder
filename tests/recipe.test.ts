@@ -36,9 +36,10 @@ describe('generateRecipe — portion scaling', () => {
     expect(r.ingredientList).toContain('300 g Hähnchen')
     expect(r.ingredientList).toContain('400 g Brokkoli')
   })
-  it('FLAGGED: nutrition totals currently do NOT scale with portionCount', () => {
-    // Pins current behaviour so a deliberate product decision (per-portion
-    // vs. total) is a conscious change, not an accident. See flagged finding.
+  it('stores nutrition PER PORTION (day totals scale by portionCount in the pages)', () => {
+    // Decision B: the stored recipe values are per portion (so existing meals
+    // stay valid — no migration); Home/Trends/MealPlan multiply by the meal's
+    // portionCount for day totals, and the detail view labels them "pro Portion".
     const one = generateRecipe(entries, 1, 'Klassisch', 'Mittagessen')
     const three = generateRecipe(entries, 3, 'Klassisch', 'Mittagessen')
     expect(three.totalCalories).toBeCloseTo(one.totalCalories, 5)

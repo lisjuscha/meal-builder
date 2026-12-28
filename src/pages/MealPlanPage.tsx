@@ -49,7 +49,8 @@ export function MealPlanPage({ plannedMeals, meals, weekStartsOn = 1, planDays =
       .filter(p => p.plannedDate === date && p.mealId)
       .reduce((sum, p) => {
         const meal = mealMap.get(p.mealId!)
-        return sum + (meal?.generatedRecipe?.totalCalories ?? 0)
+        // Per-portion recipe value scaled to the planned portion count (day total).
+        return sum + (meal?.generatedRecipe?.totalCalories ?? 0) * (meal?.portionCount || 1)
       }, 0)
   }
 

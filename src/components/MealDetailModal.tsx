@@ -76,7 +76,7 @@ export function MealDetailModal({ meal, ingredients, onClose, onDelete, onUpdate
             </div>
 
             <div className="text-sm text-[var(--muted)] mb-4 flex gap-4">
-              <span>🔥 {Math.round(recipe.totalCalories)} kcal</span>
+              <span>🔥 {Math.round(recipe.totalCalories)} kcal pro Portion{meal.portionCount > 1 ? ` · gesamt ${Math.round(recipe.totalCalories * meal.portionCount)}` : ''}</span>
               <span>⏱ {recipe.estimatedTimeMinutes} min</span>
               <span>🍽 {meal.portionCount} {meal.portionCount === 1 ? 'Portion' : 'Portionen'}</span>
             </div>

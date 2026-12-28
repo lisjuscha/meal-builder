@@ -45,10 +45,13 @@ export function HomePage({ meals, templates, ingredients, dailyKcalGoal, protein
 
   const totals = useMemo(() => todaysMeals.reduce(
     (acc, meal) => {
-      const kcal = meal.generatedRecipe?.totalCalories ?? 0
-      const p = meal.generatedRecipe?.totalProtein ?? 0
-      const c = meal.generatedRecipe?.totalCarbs ?? 0
-      const f = meal.generatedRecipe?.totalFat ?? 0
+      // Stored recipe values are per portion; the day total is what was eaten,
+      // so scale by the meal's portion count.
+      const n = meal.portionCount || 1
+      const kcal = (meal.generatedRecipe?.totalCalories ?? 0) * n
+      const p = (meal.generatedRecipe?.totalProtein ?? 0) * n
+      const c = (meal.generatedRecipe?.totalCarbs ?? 0) * n
+      const f = (meal.generatedRecipe?.totalFat ?? 0) * n
       return { kcal: acc.kcal + kcal, protein: acc.protein + p, carbs: acc.carbs + c, fat: acc.fat + f }
     },
     { kcal: 0, protein: 0, carbs: 0, fat: 0 }

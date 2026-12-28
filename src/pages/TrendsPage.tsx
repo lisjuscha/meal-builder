@@ -21,9 +21,11 @@ export function TrendsPage({ meals, ingredients }: Props) {
       const label = d.toLocaleDateString('de', { weekday: 'short' })
       const dayMeals = meals.filter(m => localDayOf(m.createdAt) === key)
       const value = dayMeals.reduce((sum, m) => {
-        if (metric === 'kcal') return sum + (m.generatedRecipe?.totalCalories ?? 0)
-        if (metric === 'protein') return sum + (m.generatedRecipe?.totalProtein ?? 0)
-        return sum + (m.generatedRecipe?.totalFiber ?? 0)
+        // Recipe values are per portion → scale by portion count for day totals.
+        const n = m.portionCount || 1
+        if (metric === 'kcal') return sum + (m.generatedRecipe?.totalCalories ?? 0) * n
+        if (metric === 'protein') return sum + (m.generatedRecipe?.totalProtein ?? 0) * n
+        return sum + (m.generatedRecipe?.totalFiber ?? 0) * n
       }, 0)
       result.push({ date: key, label, value, meals: dayMeals })
     }
@@ -31,7 +33,7 @@ export function TrendsPage({ meals, ingredients }: Props) {
   }, [meals, metric])
 
   const maxVal = Math.max(...days.map(d => d.value), 1)
-  const avgKcal = days.reduce((s, d) => s + (meals.filter(m => localDayOf(m.createdAt) === d.date).reduce((a, m) => a + (m.generatedRecipe?.totalCalories ?? 0), 0)), 0) / 7
+  const avgKcal = days.reduce((s, d) => s + (meals.filter(m => localDayOf(m.createdAt) === d.date).reduce((a, m) => a + (m.generatedRecipe?.totalCalories ?? 0) * (m.portionCount || 1), 0)), 0) / 7
   const totalMeals = meals.filter(m => days.some(d => localDayOf(m.createdAt) === d.date)).length
   const bestMeal = meals.filter(m => m.rating > 0).sort((a, b) => b.rating - a.rating)[0]
 
