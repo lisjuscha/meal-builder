@@ -64,3 +64,19 @@ This is a personal side project, built and maintained for private use. The code 
 - No support is provided for issues encountered by third parties
 
 If you find this useful and want to use it, feel free — but expect rough edges.
+
+## Architektur
+
+**Ordnerstruktur** (`src/`)
+- `pages/` — Home, MealPlan, Shopping, Trends, Settings
+- `components/` — BottomNav, MealBuilder, MealDetailModal, FridgePicker, RecipeImport, MacroRing, CookingSession, ErrorBoundary
+- `hooks/useAppData.ts` — State + IndexedDB-Persistenz
+- `db/index.ts` — IndexedDB-Zugriff + Backup
+- `utils/` — Rezept-Generator, Nährwert-/Portions-Logik, lokale Datumslogik, Saison/Zyklus
+- `data/` — Seed-Zutaten
+
+**Datenfluss:** React-Pages ⇄ `useAppData` ⇄ IndexedDB.
+
+**Datenbank:** IndexedDB `meal-builder`, Version 1. Stores: `ingredients`, `meals`, `templates`, `plannedMeals`, `shoppingList`. Nährwerte werden **pro Portion** gespeichert; Tagessummen (Home, Trends, Wochenplan) skalieren mit `portionCount`. Tag-Gruppierung ist an die lokale Zeitzone gebunden.
+
+**Backup-Format:** unverschlüsselte JSON-Datei (`version: 1`) mit allen Stores; Export/Import in den Einstellungen.
