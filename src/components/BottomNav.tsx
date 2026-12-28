@@ -16,8 +16,12 @@ const TABS: { id: Tab; icon: typeof Home; label: string }[] = [
 
 export function BottomNav({ active, onChange }: Props) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-10 bg-[var(--bg)] border-t border-[var(--border)]">
-      <div className="flex">
+    <nav
+      className="fixed inset-x-0 bottom-0 z-20 pointer-events-none"
+      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 8px)' }}
+    >
+      {/* Liquid-glass floating bar: translucent surface + backdrop blur. */}
+      <div className="pointer-events-auto mx-3 flex rounded-[22px] border border-white/50 dark:border-white/10 bg-[var(--surface)]/70 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
         {TABS.map(tab => {
           const Icon = tab.icon
           const isActive = tab.id === active
@@ -25,10 +29,11 @@ export function BottomNav({ active, onChange }: Props) {
             <button
               key={tab.id}
               onClick={() => onChange(tab.id)}
+              aria-current={isActive ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-medium transition-colors ${
                 isActive
-                  ? 'text-[var(--accent-text)] dark:text-[var(--accent-text)]'
-                  : 'text-[var(--muted)] dark:text-[var(--muted)]'
+                  ? 'text-[var(--accent-text)]'
+                  : 'text-[var(--muted)]'
               }`}
             >
               <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
@@ -37,7 +42,6 @@ export function BottomNav({ active, onChange }: Props) {
           )
         })}
       </div>
-      <div style={{ height: 'env(safe-area-inset-bottom, 0px)' }} />
     </nav>
   )
 }
