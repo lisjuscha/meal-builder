@@ -31,7 +31,7 @@ export function MacroRing({ proteinG, carbsG, fatG, size = 120 }: Props) {
 
   return (
     <div className="flex items-center gap-4">
-      <svg width={size} height={size} viewBox="0 0 120 120">
+      <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--border)" strokeWidth="18" />
         {arcs.map(arc => (
           <circle
